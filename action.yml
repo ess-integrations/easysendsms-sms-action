@@ -1,0 +1,50 @@
+name: 'easysendsms SMS'
+description: 'Send SMS alerts, check SMS credit balance, and interpret delivery receipts with easysendsms.'
+author: 'easysendsms'
+branding:
+  icon: 'message-square'
+  color: 'blue'
+inputs:
+  operation:
+    description: 'send, balance, or delivery-status (interpret a previously received webhook payload).'
+    default: 'send'
+  api-key:
+    description: 'REST API key from a GitHub Actions secret. Required for send and balance.'
+  from:
+    description: 'Authorized numeric or alphanumeric sender ID. Required for send.'
+  to:
+    description: 'Up to 30 comma-separated international phone numbers. Required for send.'
+  message:
+    description: 'SMS text. Required for send.'
+  encoding:
+    description: 'auto, gsm, or unicode.'
+    default: 'auto'
+  timeout-seconds:
+    description: 'HTTP timeout (1–60 seconds). Requests are never automatically retried.'
+    default: '20'
+  delivery-receipt:
+    description: 'URL-encoded DLR body from your trusted webhook receiver. Required for delivery-status.'
+  message-id:
+    description: 'Expected SMS ID to correlate with supplied DLR. Required for delivery-status.'
+outputs:
+  status:
+    description: 'submitted, partial, rejected, unknown, ok, delivered, expired, undelivered, or failed.'
+  message-ids:
+    description: 'JSON array of accepted SMS IDs, without OK prefixes.'
+  message-id:
+    description: 'First accepted SMS ID, or correlated SMS ID for delivery-status.'
+  accepted-count:
+    description: 'Number of confirmed accepted messages.'
+  failed-count:
+    description: 'Number of explicit per-recipient errors (not unknown outcomes).'
+  unknown-count:
+    description: 'Number of recipients without a confirmed result.'
+  error-codes:
+    description: 'JSON array of known API error codes.'
+  balance:
+    description: 'Remaining SMS credits for balance.'
+  delivery-code:
+    description: 'Raw documented DLR code (DELIVRD, EXPIRED, UNDELIV).'
+runs:
+  using: 'node24'
+  main: 'index.mjs'

@@ -1,0 +1,10 @@
+{
+  "name": "easysendsms-sms-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SMS notifications and SMS credit balance for GitHub Actions",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test", "check": "node --check index.mjs && node --check action.mjs" }
+}

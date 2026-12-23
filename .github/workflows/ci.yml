@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm run check
+      - run: npm test
+      - name: Smoke test the Action metadata and outputs
+        id: dlr
+        uses: ./
+        with:
+          operation: delivery-status
+          message-id: '69991a73-a560-429f-9c5a-3251dc1522bb'
+          delivery-receipt: 'sms_id=69991a73-a560-429f-9c5a-3251dc1522bb&response=DELIVRD'
+      - name: Assert output
+        env:
+          RESULT: ${{ steps.dlr.outputs.status }}
+        run: node -e "if (process.env.RESULT !== 'delivered') process.exit(1)"

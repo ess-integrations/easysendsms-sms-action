@@ -129,7 +129,7 @@ Partial failures fail the step while preserving known IDs and counts for subsequ
 
 ## Development
 
-Run `npm run check` and `npm test` using Node.js 24 or later. Tests mock REST responses and use synthetic callback data; they never send SMS. CI runs on Linux, Windows and macOS. See [SECURITY.md](SECURITY.md) for private security reporting.
+Run `npm run check` and `npm test` using Node.js 24 or later. Tests mock REST responses and use synthetic callback data; they never send SMS. CI runs automatically on Linux and Windows. To test on macOS as well, manually run the CI workflow with its `include_macos` option enabled; GitHub-hosted macOS runner availability may vary. See [SECURITY.md](SECURITY.md) for private security reporting.
 
 ## Support and links
 
